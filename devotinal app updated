@@ -1,0 +1,26 @@
+#include <stdio.h>
+#include <string.h>
+#include <math.h>
+#include <stdlib.h>
+
+int main() {
+    char *s;
+    s = malloc(1024 * sizeof(char));
+    scanf("%[^\n]", s);
+    s = realloc(s, strlen(s) + 1);
+    
+    // Iterate through the string and replace spaces with newlines
+    for (int i = 0; s[i] != '\0'; i++) {
+        if (s[i] == ' ') {
+            s[i] = '\n';
+        }
+    }
+    
+    // Print the modified string containing tokens on new lines
+    printf("%s", s);
+    
+    // Free the allocated memory
+    free(s);
+    
+    return 0;
+}
