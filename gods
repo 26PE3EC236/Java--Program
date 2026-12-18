@@ -1,0 +1,38 @@
+#include <stdlib.h>
+#include <limits.h>
+
+long long minimumCost(int* nums, int numsSize, int* cost, int costSize, int k) {
+    int n = numsSize;
+    
+    // Allocate prefix sum arrays and DP array
+    long long* S = (long long*)calloc(n + 1, sizeof(long long));
+    long long* C = (long long*)calloc(n + 1, sizeof(long long));
+    long long* dp = (long long*)malloc((n + 1) * sizeof(long long));
+    
+    // Compute prefix sums and initialize DP table
+    dp[0] = 0;
+    for (int i = 0; i < n; i++) {
+        S[i + 1] = S[i] + nums[i];
+        C[i + 1] = C[i] + cost[i];
+        dp[i + 1] = LLONG_MAX;
+    }
+    
+    // Fill DP table using the simplified cost contribution
+    for (int i = 1; i <= n; i++) {
+        for (int j = 0; j < i; j++) {
+            long long currentCost = dp[j] + S[i] * (C[i] - C[j]) + (long long)k * (C[n] - C[j]);
+            if (currentCost < dp[i]) {
+                dp[i] = currentCost;
+            }
+        }
+    }
+    
+    long long result = dp[n];
+    
+    // Free allocated memory
+    free(S);
+    free(C);
+    free(dp);
+    
+    return result;
+}
